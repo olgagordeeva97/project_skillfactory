@@ -2,12 +2,14 @@ import { BaseModel } from "./BaseModel";
 import { getFromStorage, addToStorage } from "../utils";
 
 export class User extends BaseModel {
-  constructor(login, password) {
+  constructor(login, password, role = 'user') {   // добавляем role
     super();
     this.login = login;
     this.password = password;
+    this.role = role;                             // сохраняем роль
     this.storageKey = "users";
   }
+
   get hasAccess() {
     let users = getFromStorage(this.storageKey);
     if (users.length == 0) return false;
@@ -17,6 +19,7 @@ export class User extends BaseModel {
     }
     return false;
   }
+
   static save(user) {
     try {
       addToStorage(user, user.storageKey);
@@ -24,5 +27,17 @@ export class User extends BaseModel {
     } catch (e) {
       throw new Error(e);
     }
+  }
+
+  static getAll() {
+    return getFromStorage('users') || [];
+  }
+
+  static deleteById(userId) {
+    let users = this.getAll();
+    users = users.filter(u => u.id != userId);
+    localStorage.setItem('users', JSON.stringify(users));
+
+    return users;
   }
 }
