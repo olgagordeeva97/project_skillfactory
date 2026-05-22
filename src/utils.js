@@ -8,8 +8,31 @@ export const addToStorage = function (obj, key) {
   localStorage.setItem(key, JSON.stringify(storageData));
 };
 
+export const updateStorage = function (key, newArray) {
+  localStorage.setItem(key, JSON.stringify(newArray));
+};
+
+export const clearStorage = function (key) {
+  localStorage.removeItem(key);
+};
+
 export const generateTestUser = function (User) {
   localStorage.clear();
-  const testUser = new User("test", "qwerty123");
-  User.save(testUser);
+  const admin = new User("admin", "admin123", "admin");
+  User.save(admin);
+  const regular = new User("user", "user123", "user");
+  User.save(regular);
+};
+
+export const getCurrentUser = () => {
+  const userJson = localStorage.getItem("currentUser");
+  return userJson ? JSON.parse(userJson) : null;
+};
+
+export const setCurrentUser = (user) => {
+  if (user) {
+    localStorage.setItem("currentUser", JSON.stringify(user));
+  } else {
+    localStorage.removeItem("currentUser");
+  }
 };

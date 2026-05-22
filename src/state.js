@@ -1,11 +1,13 @@
 export class State {
   constructor() {
-    this.currentUser = null;
+    this.data = {};
   }
-  set currentUser(user) {
-    this._currentUser = user;
+
+  set(key, value) {
+    this.data[key] = value;
   }
-  get currentUser() {
-    return this._currentUser;
+
+  get(key) {
+    return this.data[key];
   }
 }

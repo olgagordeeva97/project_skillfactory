@@ -1,1 +1,62 @@
-<h1>Your tasks here</h1>
+<div class="kanban-container">
+    <div class="user-menu">
+        <div class="avatar" id="user-avatar">
+            <span class="avatar-icon">👤</span>
+            <span class="arrow" id="menu-arrow">▼</span>
+        </div>
+        <ul class="dropdown-menu" id="user-dropdown" style="display: none;">
+            <li><a href="#" id="my-account">My account</a></li>
+            <li><a href="#" id="my-tasks">My tasks</a></li>
+            <li><a href="#" id="logout">Log out</a></li>
+        </ul>
+    </div>
+    <h1>Awesome Kanban Board</h1>
+    <div class="kanban-columns">
+        <div class="column" data-status="backlog">
+            <h2>Backlog</h2>
+            <div class="task-list"></div>
+            <div class="add-card-container">
+                <button class="add-card-btn" data-status="backlog">+ Add card</button>
+                <div class="input-group" style="display: none;">
+                    <input type="text" placeholder="Task title" class="task-input">
+                    <button class="submit-btn">Submit</button>
+                </div>
+            </div>
+        </div>
+        <div class="column" data-status="ready">
+            <h2>Ready</h2>
+            <div class="task-list"></div>
+            <div class="add-card-container">
+                <button class="add-card-btn" data-status="ready">+ Add card</button>
+                <select class="task-select" style="display: none;">
+                    <option value="">-- Choose from Backlog --</option>
+                </select>
+            </div>
+        </div>
+        <div class="column" data-status="in_progress">
+            <h2>In Progress</h2>
+            <div class="task-list"></div>
+            <div class="add-card-container">
+                <button class="add-card-btn" data-status="in_progress">+ Add card</button>
+                <select class="task-select" style="display: none;">
+                    <option value="">-- Choose from Ready --</option>
+                </select>
+            </div>
+        </div>
+        <div class="column" data-status="finished">
+            <h2>Finished</h2>
+            <div class="task-list"></div>
+            <div class="add-card-container">
+                <button class="add-card-btn" data-status="finished">+ Add card</button>
+                <select class="task-select" style="display: none;">
+                    <option value="">-- Choose from In Progress --</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="stats">
+        <span>Active tasks: <span id="active-count">0</span></span>
+        <span>Finished tasks: <span id="finished-count">0</span></span>
+    </div>
+    <footer>Kanban board by <span id="username"></span>, 2026</footer>
+</div>
